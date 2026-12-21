@@ -1,0 +1,1605 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RADIAN 2K27 | PRAGNOTSAV 2K27 • Department of IT, ANITS</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Orbitron (Display/Sci-Fi) & Space Grotesk (Clean Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Lucide Icons (lightweight crisp SVG icons) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Orbitron', 'sans-serif'],
+            sans: ['Space Grotesk', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#050806',
+            surface: '#0a0f0d',
+            emeraldGlow: '#10b981',
+            mintGlow: '#34d399',
+            orangeAccent: '#f97316',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --emerald: #10b981;
+      --mint: #34d399;
+      --orange: #f97316;
+      --bg-dark: #050806;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: #f0fdf4;
+      font-family: 'Space Grotesk', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Ambient futuristic grid & radial aura background */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 18% 15%, rgba(16, 185, 129, 0.16), transparent 42%),
+        radial-gradient(circle at 82% 20%, rgba(249, 115, 22, 0.10), transparent 38%),
+        radial-gradient(circle at 50% 85%, rgba(5, 150, 105, 0.14), transparent 48%),
+        #050806;
+    }
+
+    .ambient-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        linear-gradient(rgba(16, 185, 129, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(16, 185, 129, 0.04) 1px, transparent 1px);
+      background-size: 46px 46px;
+      mask-image: radial-gradient(circle at center, black 35%, transparent 90%);
+      -webkit-mask-image: radial-gradient(circle at center, black 35%, transparent 90%);
+    }
+
+    /* Neon Text & Box Glows */
+    .text-glow-emerald {
+      text-shadow: 0 0 18px rgba(52, 211, 153, 0.65), 0 0 38px rgba(16, 185, 129, 0.35);
+    }
+    .text-glow-orange {
+      text-shadow: 0 0 18px rgba(249, 115, 22, 0.65), 0 0 34px rgba(249, 115, 22, 0.3);
+    }
+    .box-glow-emerald {
+      box-shadow: 0 0 22px rgba(16, 185, 129, 0.25), inset 0 0 12px rgba(16, 185, 129, 0.08);
+    }
+    .box-glow-emerald-strong {
+      box-shadow: 0 0 28px rgba(52, 211, 153, 0.42), 0 0 60px rgba(16, 185, 129, 0.18);
+    }
+    .box-glow-orange {
+      box-shadow: 0 0 26px rgba(249, 115, 22, 0.35), inset 0 0 14px rgba(249, 115, 22, 0.12);
+    }
+
+    /* Glassmorphism Surface */
+    .glass {
+      background: rgba(10, 18, 14, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(52, 211, 153, 0.18);
+    }
+
+    .glass-nav {
+      background: rgba(8, 14, 11, 0.86);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(52, 211, 153, 0.26);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.75), 0 0 25px rgba(16, 185, 129, 0.16);
+    }
+
+    /* Team Photo Frame Glow */
+    .photo-frame {
+      box-shadow: 0 0 20px rgba(16, 185, 129, 0.38), inset 0 0 16px rgba(16, 185, 129, 0.15);
+      border: 2px solid #34d399;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .team-card:hover .photo-frame {
+      transform: scale(1.03);
+      border-color: #f97316;
+      box-shadow: 0 0 26px rgba(249, 115, 22, 0.45), inset 0 0 16px rgba(249, 115, 22, 0.15);
+    }
+
+    /* Smooth Section Transitions */
+    .page-section {
+      display: none;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.38s ease, transform 0.38s ease;
+    }
+    .page-section.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Splash screen pulse */
+    @keyframes auraPulse {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 0.7;
+      }
+      50% {
+        transform: scale(1.12);
+        opacity: 1;
+      }
+    }
+    .aura-pulse {
+      animation: auraPulse 4.5s ease-in-out infinite;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .float-slow {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050806;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(16, 185, 129, 0.4);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #34d399;
+    }
+
+    /* FAQ Accordion smooth height */
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, opacity 0.35s ease, margin-top 0.35s ease;
+      opacity: 0;
+    }
+    .faq-item.open .faq-answer {
+      max-height: 260px;
+      opacity: 1;
+      margin-top: 0.85rem;
+    }
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+      color: #f97316;
+    }
+    .faq-icon {
+      transition: transform 0.3s ease, color 0.3s ease;
+    }
+
+    /* Bottom nav active state */
+    .nav-item.active {
+      background: rgba(16, 185, 129, 0.18);
+      color: #34d399;
+      box-shadow: 0 0 16px rgba(16, 185, 129, 0.28);
+      border: 1px solid rgba(52, 211, 153, 0.38);
+    }
+    .nav-item {
+      border: 1px solid transparent;
+    }
+  </style>
+</head>
+<body class="selection:bg-emerald-500/30 selection:text-emerald-200">
+  <!-- Ambient Background Layers -->
+  <div class="ambient-bg"></div>
+  <div class="ambient-grid"></div>
+
+  <!-- =========================================================
+       1. OPENING SPLASH SCREEN ("Dive in Radiance")
+       ========================================================= -->
+  <div
+    id="splash-screen"
+    class="fixed inset-0 z-50 flex flex-col items-center justify-center px-6 text-center bg-[#050806] transition-all duration-700"
+  >
+    <!-- Glowing Radial Aura -->
+    <div
+      class="aura-pulse absolute w-[320px] h-[320px] sm:w-[460px] sm:h-[460px] rounded-full blur-3xl pointer-events-none"
+      style="background: radial-gradient(circle, rgba(16,185,129,0.28) 0%, rgba(249,115,22,0.16) 55%, transparent 75%);"
+    ></div>
+
+    <div class="relative z-10 max-w-2xl mx-auto">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 mb-6 rounded-full border border-emerald-400/35 bg-emerald-950/40 text-emerald-300 text-xs sm:text-sm tracking-[0.22em] uppercase font-medium">
+        <span class="w-2 h-2 rounded-full bg-orange-400 animate-ping"></span>
+        PRAGNOTSAV 2K27
+      </div>
+
+      <h1 class="font-display text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white leading-tight mb-4">
+        Dive in
+        <span class="block mt-1 bg-gradient-to-r from-emerald-300 via-teal-200 to-orange-400 bg-clip-text text-transparent text-glow-emerald">
+          Radiance
+        </span>
+      </h1>
+
+      <p class="text-sm sm:text-base md:text-lg text-emerald-100/75 tracking-wide mb-10">
+        Department of Information Technology • ANITS, Visakhapatnam
+      </p>
+
+      <button
+        id="enter-site-btn"
+        class="group relative inline-flex items-center gap-3 px-8 py-4 rounded-full font-display font-bold text-sm sm:text-base tracking-widest uppercase text-obsidian bg-gradient-to-r from-emerald-400 to-teal-300 hover:from-orange-400 hover:to-amber-300 transition-all duration-300 box-glow-emerald-strong hover:scale-105 active:scale-95"
+      >
+        <span>Enter Radian 2K27</span>
+        <i data-lucide="arrow-right" class="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       2. TOP HEADER BAR
+       ========================================================= -->
+  <header class="fixed top-0 left-0 right-0 z-30 glass border-b border-emerald-500/15">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <button
+        onclick="navigateTo('home')"
+        class="flex items-center gap-2.5 group focus:outline-none"
+        aria-label="Go to Home"
+      >
+        <!-- Gold Faceted Geometric Pixelated 'R' Logo -->
+        <div class="w-10 h-10 rounded-xl bg-black/70 border border-amber-400/35 flex items-center justify-center p-1 shadow-[0_0_14px_rgba(245,158,11,0.35)] group-hover:border-amber-300/70 group-hover:shadow-[0_0_18px_rgba(245,158,11,0.55)] transition">
+          <svg viewBox="0 0 120 100" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="goldLight" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fde68a" />
+                <stop offset="100%" stop-color="#eab308" />
+              </linearGradient>
+              <linearGradient id="goldMid" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f59e0b" />
+                <stop offset="100%" stop-color="#b45309" />
+              </linearGradient>
+              <linearGradient id="goldDark" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#92400e" />
+                <stop offset="100%" stop-color="#451a03" />
+              </linearGradient>
+              <filter id="goldGlow" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="0" stdDeviation="2.2" flood-color="#f59e0b" flood-opacity="0.55" />
+              </filter>
+            </defs>
+            <g filter="url(#goldGlow)">
+              <!-- Floating pixel bars on the left -->
+              <rect x="14" y="14" width="14" height="5" fill="url(#goldLight)" />
+              <rect x="6" y="34" width="14" height="5" fill="url(#goldLight)" />
+              <rect x="16" y="42" width="18" height="7" fill="url(#goldMid)" />
+              <rect x="8" y="66" width="16" height="6" fill="url(#goldLight)" />
+              <rect x="18" y="80" width="10" height="5" fill="url(#goldMid)" />
+
+              <!-- Main faceted geometric 'R' -->
+              <!-- Top bar -->
+              <polygon points="34,10 86,10 74,26 34,26" fill="url(#goldLight)" />
+              <polygon points="34,10 56,26 34,26" fill="url(#goldMid)" />
+              <polygon points="56,26 86,10 92,22 72,30" fill="url(#goldDark)" />
+
+              <!-- Curved right bowl -->
+              <polygon points="86,10 104,22 108,38 92,36 74,26" fill="url(#goldLight)" />
+              <polygon points="108,38 104,54 88,60 80,48 92,36" fill="url(#goldMid)" />
+              <polygon points="88,60 72,66 56,56 80,48" fill="url(#goldDark)" />
+
+              <!-- Left pixelated stem -->
+              <polygon points="34,26 52,26 52,46 34,46" fill="url(#goldMid)" />
+              <polygon points="34,34 46,34 52,46 34,46" fill="url(#goldDark)" />
+              <polygon points="34,46 56,46 56,56 34,62" fill="url(#goldLight)" />
+              <polygon points="34,62 56,56 56,74 34,74" fill="url(#goldMid)" />
+              <polygon points="34,74 52,74 44,90 34,90" fill="url(#goldLight)" />
+              <polygon points="44,90 52,74 56,82" fill="url(#goldDark)" />
+
+              <!-- Diagonal leg -->
+              <polygon points="56,56 76,62 92,90 78,90" fill="url(#goldLight)" />
+              <polygon points="76,62 88,60 104,90 92,90" fill="url(#goldMid)" />
+              <polygon points="56,56 72,66 78,90" fill="url(#goldDark)" />
+            </g>
+          </svg>
+        </div>
+        <div class="font-display font-bold text-base sm:text-lg tracking-wider">
+          <span class="text-white">RADIAN</span>
+          <span class="text-emerald-400 group-hover:text-orange-400 transition">2K27</span>
+        </div>
+      </button>
+
+      <!-- Right Menu Toggle Button -->
+      <button
+        id="quick-menu-btn"
+        onclick="toggleQuickMenu()"
+        class="p-2.5 rounded-xl border border-emerald-500/25 bg-emerald-950/40 text-emerald-300 hover:text-orange-400 hover:border-orange-400/50 transition"
+        aria-label="Open Quick Menu"
+      >
+        <i data-lucide="menu" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <!-- Dropdown Quick Menu -->
+    <div
+      id="quick-menu-drawer"
+      class="hidden absolute right-4 sm:right-6 top-[70px] w-56 glass rounded-2xl p-2 shadow-2xl border border-emerald-400/30"
+    >
+      <div class="flex flex-col gap-1 text-sm font-medium">
+        <button onclick="navigateTo('home'); toggleQuickMenu(false)" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-emerald-500/15 text-emerald-100 hover:text-emerald-300 transition text-left">
+          <i data-lucide="home" class="w-4 h-4 text-emerald-400"></i> Home
+        </button>
+        <button onclick="navigateTo('events'); toggleQuickMenu(false)" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-emerald-500/15 text-emerald-100 hover:text-emerald-300 transition text-left">
+          <i data-lucide="sparkles" class="w-4 h-4 text-emerald-400"></i> Events
+        </button>
+        <button onclick="navigateTo('schedule'); toggleQuickMenu(false)" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-emerald-500/15 text-emerald-100 hover:text-emerald-300 transition text-left">
+          <i data-lucide="clock" class="w-4 h-4 text-orange-400"></i> Schedule
+        </button>
+        <button onclick="navigateTo('people'); toggleQuickMenu(false)" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-emerald-500/15 text-emerald-100 hover:text-emerald-300 transition text-left">
+          <i data-lucide="users" class="w-4 h-4 text-emerald-400"></i> Our Team
+        </button>
+        <button onclick="navigateTo('faqs'); toggleQuickMenu(false)" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-emerald-500/15 text-emerald-100 hover:text-emerald-300 transition text-left">
+          <i data-lucide="help-circle" class="w-4 h-4 text-emerald-400"></i> FAQ's
+        </button>
+        <button onclick="navigateTo('contacts'); toggleQuickMenu(false)" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-emerald-500/15 text-emerald-100 hover:text-emerald-300 transition text-left">
+          <i data-lucide="phone" class="w-4 h-4 text-orange-400"></i> Contacts
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       MAIN CONTENT CONTAINER
+       ========================================================= -->
+  <main class="pt-24 pb-32 px-4 sm:px-6 max-w-6xl mx-auto min-h-screen">
+
+    <!-- -------------------------------------------------------
+         3. HOME SECTION
+         ------------------------------------------------------- -->
+    <section id="section-home" class="page-section active">
+      <div class="flex flex-col items-center justify-center text-center min-h-[72vh] py-6 sm:py-10">
+        <!-- Eyebrow -->
+        <p class="font-display text-xs sm:text-sm tracking-[0.35em] text-orange-400 uppercase font-bold mb-3">
+          PRAGNOTSAV 2K27
+        </p>
+
+        <!-- Department Line -->
+        <p class="font-display text-sm sm:text-lg md:text-xl tracking-[0.14em] text-emerald-100/90 uppercase max-w-2xl leading-relaxed">
+          DEPARTMENT OF INFORMATION TECHNOLOGY
+        </p>
+        <p class="text-sm sm:text-base text-emerald-300/90 italic tracking-widest mt-1 mb-5">
+          Presents
+        </p>
+
+        <!-- Hero Centerpiece -->
+        <h2 class="font-display text-5xl sm:text-7xl md:text-8xl font-black tracking-wider leading-none mb-4">
+          <span class="block text-emerald-300 text-glow-emerald">RADIAN</span>
+          <span class="block mt-1 bg-gradient-to-r from-emerald-300 via-teal-200 to-orange-400 bg-clip-text text-transparent">
+            2K27
+          </span>
+        </h2>
+
+        <p class="text-xs sm:text-sm tracking-[0.18em] text-emerald-100/75 uppercase mb-8">
+          7th – 8th January 2027 • ANITS, Visakhapatnam
+        </p>
+
+        <!-- Glassmorphic Status Card -->
+        <div class="glass box-glow-emerald rounded-3xl px-6 sm:px-10 py-7 max-w-md w-full mb-8">
+          <h3 class="font-display text-xl sm:text-2xl font-bold tracking-wider text-emerald-300 text-glow-emerald mb-5 leading-snug">
+            THANK YOU FOR VISITING
+          </h3>
+          <div class="inline-flex items-center gap-2 px-6 py-3 rounded-full font-display text-xs sm:text-sm font-bold tracking-wider text-obsidian bg-gradient-to-r from-emerald-400 to-mintGlow box-glow-emerald-strong">
+            <i data-lucide="image" class="w-4 h-4"></i>
+            Gallery Coming Soon
+          </div>
+        </div>
+
+        <!-- Click Here For Surprise Button -->
+        <button
+          onclick="openPosterModal()"
+          class="group relative px-8 py-4 rounded-2xl font-display font-bold text-xs sm:text-sm tracking-[0.18em] uppercase text-emerald-200 border-2 border-emerald-400/80 bg-emerald-950/35 hover:bg-orange-500/20 hover:border-orange-400 hover:text-orange-200 transition-all duration-300 box-glow-emerald mb-7"
+        >
+          <span class="flex items-center gap-2.5">
+            <i data-lucide="gift" class="w-4 h-4 text-orange-400 group-hover:animate-bounce"></i>
+            Click Here For Surprise
+          </span>
+        </button>
+
+        <!-- Social Icons Pill -->
+        <div class="glass rounded-2xl px-4 py-2.5 flex items-center gap-3">
+          <a
+            href="https://www.instagram.com/radian_2k27?bqrl=MWIxcXk2bjZqNGV2cA=="
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
+            class="w-11 h-11 rounded-xl overflow-hidden flex items-center justify-center hover:scale-110 transition-transform duration-200 shadow-md"
+          >
+            <!-- Full-color Instagram Gradient Logo -->
+            <svg viewBox="0 0 100 100" class="w-9 h-9" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <radialGradient id="igGradHome" cx="25%" cy="100%" r="125%">
+                  <stop offset="0%" stop-color="#FFDC80" />
+                  <stop offset="18%" stop-color="#FCAF45" />
+                  <stop offset="35%" stop-color="#F77737" />
+                  <stop offset="52%" stop-color="#F56040" />
+                  <stop offset="68%" stop-color="#C13584" />
+                  <stop offset="85%" stop-color="#833AB4" />
+                  <stop offset="100%" stop-color="#405DE6" />
+                </radialGradient>
+              </defs>
+              <rect x="4" y="4" width="92" height="92" rx="24" fill="url(#igGradHome)" />
+              <rect x="20" y="20" width="60" height="60" rx="16" fill="none" stroke="#FFFFFF" stroke-width="6.5" />
+              <circle cx="50" cy="50" r="14.5" fill="none" stroke="#FFFFFF" stroke-width="6.5" />
+              <circle cx="66.5" cy="33.5" r="4.5" fill="#FFFFFF" />
+            </svg>
+          </a>
+          <a
+            href="https://www.linkedin.com/company/anil-neerukonda-institute-of-technology-sciences/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            class="w-11 h-11 rounded-xl overflow-hidden flex items-center justify-center hover:scale-110 transition-transform duration-200 shadow-md"
+          >
+            <!-- Official Blue LinkedIn Square Logo -->
+            <svg viewBox="0 0 100 100" class="w-9 h-9" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="4" y="4" width="92" height="92" rx="14" fill="#0077B5" />
+              <circle cx="28" cy="27" r="9.5" fill="#FFFFFF" />
+              <rect x="20" y="41" width="16" height="39" rx="3" fill="#FFFFFF" />
+              <path d="M44 41h15v6.5c2.8-4.5 8.5-7.8 15.8-7.8 11.4 0 17.2 7.2 17.2 19.6V80H76V62.3c0-5.4-2-9.2-7-9.2-4.7 0-9 3.2-9 9.5V80H44V41z" fill="#FFFFFF" />
+            </svg>
+          </a>
+          <a
+            href="mailto:radian@anits.edu.in"
+            aria-label="Gmail"
+            class="w-11 h-11 rounded-xl border border-emerald-400/30 bg-emerald-950/40 flex items-center justify-center text-emerald-300 hover:text-orange-400 hover:border-orange-400/60 hover:scale-105 transition"
+          >
+            <svg viewBox="0 0 48 48" class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path fill="#4285F4" d="M4 37.5V16l10 7.5V40H6.5A2.5 2.5 0 0 1 4 37.5z"/>
+              <path fill="#34A853" d="M44 37.5V16l-10 7.5V40h7.5a2.5 2.5 0 0 0 2.5-2.5z"/>
+              <path fill="#FBBC04" d="M34 23.5V11l6.1-4.575A2.5 2.5 0 0 1 44 8.425V16l-10 7.5z"/>
+              <path fill="#EA4335" d="M14 23.5V11l10 7.5 10-7.5v12.5L24 31 14 23.5z"/>
+              <path fill="#C5221F" d="M4 16V8.425a2.5 2.5 0 0 1 3.9-2L14 11v12.5L4 16z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------
+         4. EVENTS SECTION
+         ------------------------------------------------------- -->
+    <section id="section-events" class="page-section">
+      <div class="mb-8">
+        <h2 class="font-display text-3xl sm:text-5xl font-extrabold tracking-wider text-emerald-300 text-glow-emerald">
+          EVENTS
+        </h2>
+        <div class="h-1 w-28 sm:w-36 bg-gradient-to-r from-emerald-400 to-orange-400 rounded-full mt-2"></div>
+        <p class="text-emerald-100/70 text-sm sm:text-base mt-3">
+          Explore our Technical &amp; Non-Technical competitions. Tap any event to view details and register.
+        </p>
+      </div>
+
+      <!-- Category Toggle Switch -->
+      <div class="glass rounded-2xl p-1.5 grid grid-cols-2 max-w-md mb-8 border border-emerald-400/25">
+        <button
+          id="tab-technical"
+          onclick="switchEventCategory('technical')"
+          class="font-display text-xs sm:text-sm font-bold tracking-widest uppercase py-3 rounded-xl transition-all duration-300 bg-gradient-to-r from-emerald-500 to-teal-400 text-obsidian shadow-lg shadow-emerald-500/25"
+        >
+          Technical (6)
+        </button>
+        <button
+          id="tab-nontechnical"
+          onclick="switchEventCategory('nontechnical')"
+          class="font-display text-xs sm:text-sm font-bold tracking-widest uppercase py-3 rounded-xl transition-all duration-300 text-emerald-200 hover:text-orange-300"
+        >
+          Non Technical (4)
+        </button>
+      </div>
+
+      <!-- Events Grid (Populated via JS) -->
+      <div id="events-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-12"></div>
+
+      <!-- Bottom Action Buttons -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+        <button
+          onclick="navigateTo('schedule')"
+          class="w-full sm:w-auto px-7 py-3.5 rounded-2xl font-display text-xs sm:text-sm font-bold tracking-widest uppercase text-obsidian bg-gradient-to-r from-orange-400 to-amber-300 hover:from-emerald-400 hover:to-teal-300 transition-all duration-300 box-glow-orange flex items-center justify-center gap-2"
+        >
+          <i data-lucide="calendar" class="w-4 h-4"></i>
+          Click Here To View Schedule
+        </button>
+        <button
+          onclick="navigateTo('home')"
+          class="w-full sm:w-auto px-7 py-3.5 rounded-2xl font-display text-xs sm:text-sm font-bold tracking-widest uppercase text-emerald-200 border border-emerald-400/50 bg-emerald-950/35 hover:border-orange-400 hover:text-orange-300 transition-all duration-300 flex items-center justify-center gap-2"
+        >
+          <i data-lucide="home" class="w-4 h-4"></i>
+          Return To Home
+        </button>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------
+         5. SCHEDULE SECTION
+         ------------------------------------------------------- -->
+    <section id="section-schedule" class="page-section">
+      <div class="mb-8">
+        <h2 class="font-display text-3xl sm:text-5xl font-extrabold tracking-wider text-emerald-300 text-glow-emerald">
+          SCHEDULE
+        </h2>
+        <div class="h-1 w-28 sm:w-36 bg-gradient-to-r from-emerald-400 to-orange-400 rounded-full mt-2"></div>
+        <p class="text-emerald-100/70 text-sm sm:text-base mt-3">
+          Catch every moment from the Pre-Fest Flashmob to the Grand Finale.
+        </p>
+      </div>
+
+      <!-- Date Selector Tabs -->
+      <div class="flex flex-wrap gap-3 mb-8" id="schedule-tabs">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Schedule Timeline List -->
+      <div id="schedule-list" class="space-y-5">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------
+         6. PEOPLE / OUR TEAM SECTION
+         ------------------------------------------------------- -->
+    <section id="section-people" class="page-section">
+      <div class="text-center mb-10">
+        <h2 class="font-display text-3xl sm:text-5xl font-extrabold tracking-wider">
+          <span class="text-white">OUR</span>
+          <span class="text-emerald-400 text-glow-emerald">TEAM</span>
+        </h2>
+        <p class="text-emerald-100/70 text-sm sm:text-base mt-2">
+          Meet the people behind RADIAN 2K27
+        </p>
+      </div>
+
+      <!-- Team Groups Container (Populated by JS: Exact 22 Cards) -->
+      <div id="team-container" class="space-y-14"></div>
+    </section>
+
+    <!-- -------------------------------------------------------
+         7. FAQ's SECTION
+         ------------------------------------------------------- -->
+    <section id="section-faqs" class="page-section">
+      <div class="text-center mb-8">
+        <h2 class="font-display text-3xl sm:text-5xl font-extrabold tracking-wider text-white">
+          FAQ's
+        </h2>
+        <p class="text-emerald-300 text-sm sm:text-base mt-2 tracking-wide">
+          Everything you need to know about RADIAN 2K27
+        </p>
+      </div>
+
+      <!-- Search Input -->
+      <div class="max-w-xl mx-auto mb-8 relative">
+        <i data-lucide="search" class="w-5 h-5 text-emerald-400/70 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+        <input
+          id="faq-search"
+          type="text"
+          oninput="filterFaqs(this.value)"
+          placeholder="Search your question here..."
+          class="w-full pl-12 pr-5 py-4 rounded-2xl glass text-emerald-50 placeholder-emerald-200/45 border border-emerald-400/25 focus:outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-500/20 transition"
+        />
+      </div>
+
+      <!-- Accordion List -->
+      <div id="faq-list" class="max-w-2xl mx-auto space-y-4">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------
+         8. CONTACT SECTION (Clean Centered Layout)
+         ------------------------------------------------------- -->
+    <section id="section-contacts" class="page-section">
+      <div class="flex flex-col items-center justify-center text-center min-h-[70vh] py-8 max-w-lg mx-auto">
+        <h2 class="font-display text-4xl sm:text-5xl font-extrabold tracking-wider mb-3">
+          <span class="text-white">RADIAN</span>
+          <span class="text-emerald-400 text-glow-emerald">2K27</span>
+        </h2>
+
+        <p class="text-emerald-100/80 text-sm sm:text-base leading-relaxed mb-10">
+          National Level Technical &amp; Cultural Fest<br />
+          Department of Information Technology<br />
+          ANITS, Visakhapatnam
+        </p>
+
+        <!-- Quick Links -->
+        <div class="mb-10">
+          <h3 class="font-display text-lg font-bold tracking-wider text-emerald-400 mb-4">
+            Quick Links
+          </h3>
+          <div class="flex flex-col gap-2.5 text-emerald-50/90 text-base font-medium">
+            <button onclick="navigateTo('home')" class="hover:text-orange-400 transition">Home</button>
+            <button onclick="navigateTo('events')" class="hover:text-orange-400 transition">Events</button>
+            <button onclick="navigateTo('schedule')" class="hover:text-orange-400 transition">Schedule</button>
+            <button onclick="navigateTo('people')" class="hover:text-orange-400 transition">Coordinators</button>
+            <button onclick="navigateTo('faqs')" class="hover:text-orange-400 transition">FAQ's</button>
+            <button onclick="navigateTo('contacts')" class="hover:text-orange-400 transition">Contact</button>
+          </div>
+        </div>
+
+        <!-- Contact Details -->
+        <div class="mb-10">
+          <h3 class="font-display text-lg font-bold tracking-wider text-emerald-400 mb-4">
+            Contact
+          </h3>
+          <div class="flex flex-col items-center gap-3 text-emerald-100/85 text-sm sm:text-base">
+            <div class="flex items-center gap-2.5">
+              <i data-lucide="map-pin" class="w-4 h-4 text-orange-400"></i>
+              <span>ANITS, Sangivalasa</span>
+            </div>
+            <a
+              href="mailto:radian@anits.edu.in"
+              class="flex items-center gap-2.5 hover:text-emerald-300 transition"
+            >
+              <svg viewBox="0 0 48 48" class="w-5 h-5 shrink-0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path fill="#4285F4" d="M4 37.5V16l10 7.5V40H6.5A2.5 2.5 0 0 1 4 37.5z"/>
+                <path fill="#34A853" d="M44 37.5V16l-10 7.5V40h7.5a2.5 2.5 0 0 0 2.5-2.5z"/>
+                <path fill="#FBBC04" d="M34 23.5V11l6.1-4.575A2.5 2.5 0 0 1 44 8.425V16l-10 7.5z"/>
+                <path fill="#EA4335" d="M14 23.5V11l10 7.5 10-7.5v12.5L24 31 14 23.5z"/>
+                <path fill="#C5221F" d="M4 16V8.425a2.5 2.5 0 0 1 3.9-2L14 11v12.5L4 16z"/>
+              </svg>
+              <span>radian@anits.edu.in</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Follow Us -->
+        <div class="mb-12">
+          <h3 class="font-display text-lg font-bold tracking-wider text-emerald-400 mb-4">
+            Follow Us
+          </h3>
+          <div class="flex items-center justify-center gap-4">
+            <a
+              href="https://www.instagram.com/radian_2k27?bqrl=MWIxcXk2bjZqNGV2cA=="
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram"
+              class="w-12 h-12 rounded-xl overflow-hidden flex items-center justify-center hover:scale-110 transition-transform duration-200 shadow-md"
+            >
+              <!-- Full-color Instagram Gradient Logo -->
+              <svg viewBox="0 0 100 100" class="w-10 h-10" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                  <radialGradient id="igGradContact" cx="25%" cy="100%" r="125%">
+                    <stop offset="0%" stop-color="#FFDC80" />
+                    <stop offset="18%" stop-color="#FCAF45" />
+                    <stop offset="35%" stop-color="#F77737" />
+                    <stop offset="52%" stop-color="#F56040" />
+                    <stop offset="68%" stop-color="#C13584" />
+                    <stop offset="85%" stop-color="#833AB4" />
+                    <stop offset="100%" stop-color="#405DE6" />
+                  </radialGradient>
+                </defs>
+                <rect x="4" y="4" width="92" height="92" rx="24" fill="url(#igGradContact)" />
+                <rect x="20" y="20" width="60" height="60" rx="16" fill="none" stroke="#FFFFFF" stroke-width="6.5" />
+                <circle cx="50" cy="50" r="14.5" fill="none" stroke="#FFFFFF" stroke-width="6.5" />
+                <circle cx="66.5" cy="33.5" r="4.5" fill="#FFFFFF" />
+              </svg>
+            </a>
+            <a
+              href="https://www.linkedin.com/company/anil-neerukonda-institute-of-technology-sciences/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              class="w-12 h-12 rounded-xl overflow-hidden flex items-center justify-center hover:scale-110 transition-transform duration-200 shadow-md"
+            >
+              <!-- Official Blue LinkedIn Square Logo -->
+              <svg viewBox="0 0 100 100" class="w-10 h-10" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="4" y="4" width="92" height="92" rx="14" fill="#0077B5" />
+                <circle cx="28" cy="27" r="9.5" fill="#FFFFFF" />
+                <rect x="20" y="41" width="16" height="39" rx="3" fill="#FFFFFF" />
+                <path d="M44 41h15v6.5c2.8-4.5 8.5-7.8 15.8-7.8 11.4 0 17.2 7.2 17.2 19.6V80H76V62.3c0-5.4-2-9.2-7-9.2-4.7 0-9 3.2-9 9.5V80H44V41z" fill="#FFFFFF" />
+              </svg>
+            </a>
+            <a
+              href="mailto:radian@anits.edu.in"
+              aria-label="Gmail"
+              class="w-12 h-12 rounded-full border border-emerald-400/35 bg-emerald-950/40 flex items-center justify-center text-emerald-200 hover:text-orange-400 hover:border-orange-400 hover:scale-110 transition"
+            >
+              <svg viewBox="0 0 48 48" class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path fill="#4285F4" d="M4 37.5V16l10 7.5V40H6.5A2.5 2.5 0 0 1 4 37.5z"/>
+                <path fill="#34A853" d="M44 37.5V16l-10 7.5V40h7.5a2.5 2.5 0 0 0 2.5-2.5z"/>
+                <path fill="#FBBC04" d="M34 23.5V11l6.1-4.575A2.5 2.5 0 0 1 44 8.425V16l-10 7.5z"/>
+                <path fill="#EA4335" d="M14 23.5V11l10 7.5 10-7.5v12.5L24 31 14 23.5z"/>
+                <path fill="#C5221F" d="M4 16V8.425a2.5 2.5 0 0 1 3.9-2L14 11v12.5L4 16z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Footer Copyright -->
+        <div class="w-full pt-6 border-t border-emerald-500/20 text-xs sm:text-sm text-emerald-100/55">
+          © 2027 RADIAN 2K27 IT DEPARTMENT - All Rights Reserved
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FLOATING BOTTOM NAVIGATION BAR
+       ========================================================= -->
+  <nav
+    aria-label="Primary Navigation"
+    class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-lg glass-nav rounded-full px-2 py-2"
+  >
+    <div class="grid grid-cols-6 gap-1">
+      <button
+        data-nav="home"
+        onclick="navigateTo('home')"
+        class="nav-item active flex flex-col items-center justify-center py-2 px-1 rounded-full text-emerald-100/75 hover:text-emerald-300 transition"
+      >
+        <i data-lucide="home" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+        <span class="text-[9px] sm:text-[10px] font-semibold mt-1 tracking-wide">Home</span>
+      </button>
+      <button
+        data-nav="events"
+        onclick="navigateTo('events')"
+        class="nav-item flex flex-col items-center justify-center py-2 px-1 rounded-full text-emerald-100/75 hover:text-emerald-300 transition"
+      >
+        <i data-lucide="sparkles" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+        <span class="text-[9px] sm:text-[10px] font-semibold mt-1 tracking-wide">Events</span>
+      </button>
+      <button
+        data-nav="schedule"
+        onclick="navigateTo('schedule')"
+        class="nav-item flex flex-col items-center justify-center py-2 px-1 rounded-full text-emerald-100/75 hover:text-emerald-300 transition"
+      >
+        <i data-lucide="clock" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+        <span class="text-[9px] sm:text-[10px] font-semibold mt-1 tracking-wide">Schedule</span>
+      </button>
+      <button
+        data-nav="people"
+        onclick="navigateTo('people')"
+        class="nav-item flex flex-col items-center justify-center py-2 px-1 rounded-full text-emerald-100/75 hover:text-emerald-300 transition"
+      >
+        <i data-lucide="users" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+        <span class="text-[9px] sm:text-[10px] font-semibold mt-1 tracking-wide">People</span>
+      </button>
+      <button
+        data-nav="faqs"
+        onclick="navigateTo('faqs')"
+        class="nav-item flex flex-col items-center justify-center py-2 px-1 rounded-full text-emerald-100/75 hover:text-emerald-300 transition"
+      >
+        <i data-lucide="help-circle" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+        <span class="text-[9px] sm:text-[10px] font-semibold mt-1 tracking-wide">FAQs</span>
+      </button>
+      <button
+        data-nav="contacts"
+        onclick="navigateTo('contacts')"
+        class="nav-item flex flex-col items-center justify-center py-2 px-1 rounded-full text-emerald-100/75 hover:text-emerald-300 transition"
+      >
+        <i data-lucide="phone" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+        <span class="text-[9px] sm:text-[10px] font-semibold mt-1 tracking-wide">Contact</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- =========================================================
+       SURPRISE POSTER MODAL (Home Section - Horizontal 16:9)
+       ========================================================= -->
+  <div
+    id="poster-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md"
+    onclick="if (event.target === this) closePosterModal()"
+  >
+    <div class="relative w-full max-w-3xl glass rounded-3xl p-4 sm:p-5 border border-emerald-400/50 box-glow-emerald-strong">
+      <!-- Close Button -->
+      <button
+        onclick="closePosterModal()"
+        aria-label="Close Poster"
+        class="absolute -top-3 -right-3 w-10 h-10 rounded-full bg-obsidian border border-orange-400/70 text-orange-400 hover:bg-orange-500 hover:text-obsidian flex items-center justify-center transition shadow-lg"
+      >
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <!--
+        TO REPLACE WITH YOUR REAL HORIZONTAL POSTER:
+        Remove the placeholder div below and uncomment this line with your image path/URL:
+        <img src="assets/radian-2k27-horizontal-poster.jpg" alt="RADIAN 2K27 Official Poster" class="w-full aspect-video rounded-2xl object-cover" />
+      -->
+      <div class="w-full aspect-video rounded-2xl overflow-hidden border-2 border-dashed border-emerald-400/45 bg-gradient-to-br from-[#071a12] via-[#050a08] to-[#1a0d05] flex flex-col items-center justify-center p-6 sm:p-8 text-center relative">
+        <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(#34d399 1px, transparent 1px); background-size: 20px 20px;"></div>
+        <div class="relative z-10 flex flex-col items-center">
+          <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-emerald-950/70 border border-emerald-400/40 flex items-center justify-center text-emerald-300 mb-3 box-glow-emerald">
+            <i data-lucide="image" class="w-7 h-7 sm:w-8 sm:h-8"></i>
+          </div>
+          <p class="font-display text-lg sm:text-2xl font-bold tracking-wider text-emerald-300 text-glow-emerald mb-1">
+            HORIZONTAL POSTER PLACEHOLDER
+          </p>
+          <p class="text-xs sm:text-sm text-emerald-100/70 max-w-md mb-4">
+            Replace this 16:9 landscape slot with your official <span class="text-orange-400 font-semibold">RADIAN 2K27</span> fest poster image.
+          </p>
+          <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-black/50 border border-emerald-500/25 text-[11px] sm:text-xs font-semibold">
+            <span class="text-emerald-300">Flashmob: 29 Dec 2026</span>
+            <span class="text-emerald-500/50">•</span>
+            <span class="text-orange-300">Main Fest: 7th – 8th Jan 2027</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       EVENT DETAILS & REGISTER MODAL
+       ========================================================= -->
+  <div
+    id="event-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md"
+    onclick="if (event.target === this) closeEventModal()"
+  >
+    <div class="relative w-full max-w-lg glass rounded-3xl overflow-hidden border border-emerald-400/40 box-glow-emerald-strong">
+      <!-- Close -->
+      <button
+        onclick="closeEventModal()"
+        aria-label="Close Event Details"
+        class="absolute top-3.5 right-3.5 z-10 w-9 h-9 rounded-full bg-obsidian/80 border border-emerald-400/40 text-emerald-200 hover:border-orange-400 hover:text-orange-400 flex items-center justify-center transition"
+      >
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <!-- Event Banner -->
+      <div id="modal-event-banner" class="h-44 sm:h-52 relative flex flex-col justify-end p-6"></div>
+
+      <!-- Event Body -->
+      <div class="p-6">
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <span id="modal-event-category" class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider"></span>
+          <span id="modal-event-team" class="px-3 py-1 rounded-full text-[11px] font-semibold bg-emerald-950/70 border border-emerald-500/30 text-emerald-200"></span>
+        </div>
+
+        <h3 id="modal-event-title" class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-1"></h3>
+        <p id="modal-event-club" class="text-xs uppercase tracking-widest text-orange-400 font-semibold mb-4"></p>
+
+        <p id="modal-event-desc" class="text-sm text-emerald-100/80 leading-relaxed mb-5"></p>
+
+        <div class="grid grid-cols-2 gap-3 mb-6 text-xs">
+          <div class="bg-black/40 border border-emerald-500/20 rounded-xl p-3">
+            <p class="text-emerald-400/80 uppercase tracking-wider font-semibold">Date &amp; Time</p>
+            <p id="modal-event-time" class="text-white font-semibold mt-1"></p>
+          </div>
+          <div class="bg-black/40 border border-emerald-500/20 rounded-xl p-3">
+            <p class="text-emerald-400/80 uppercase tracking-wider font-semibold">Venue</p>
+            <p id="modal-event-venue" class="text-white font-semibold mt-1"></p>
+          </div>
+        </div>
+
+        <a
+          id="modal-event-register"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full py-3.5 rounded-2xl font-display font-bold text-sm tracking-widest uppercase text-obsidian bg-gradient-to-r from-emerald-400 to-mintGlow hover:from-orange-400 hover:to-amber-300 transition-all duration-300 box-glow-emerald-strong flex items-center justify-center gap-2"
+        >
+          <span>Register Now</span>
+          <i data-lucide="external-link" class="w-4 h-4"></i>
+        </a>
+        <p class="text-[11px] text-center text-emerald-100/50 mt-2.5">
+          Opens the official Google Form registration link in a new tab
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       APPLICATION DATA & LOGIC
+       Easy-to-edit arrays for Events, Schedule, Team & FAQs
+       ========================================================= -->
+  <script>
+    /* ---------------------------------------------------------
+       1. EVENTS DATA (6 Technical + 4 Non-Technical)
+       Replace formUrl with your real Google Form links and
+       optionally add posterUrl for real event poster images.
+       --------------------------------------------------------- */
+    const EVENTS_DATA = {
+      technical: [
+        {
+          id: 'ANITS TWIN TECH HACKATHON',
+          title: 'ANITS TWIN TECH HACKATHON',
+          club: 'Competitive Coding Club',
+          category: 'Technical',
+          date: '07 Jan 2027 • 10:00 AM',
+          venue: 'IT Programming Lab 1',
+          teamSize: 'Individual / Duo',
+          description: 'Battle against the clock solving algorithmic puzzles, data-structure challenges, and real-world coding problems.',
+          formUrl: 'https://forms.google.com/replace-code-crusade',
+          accent: 'from-emerald-900 via-teal-900 to-obsidian',
+          icon: 'code-2',
+        },
+        {
+          id: 'THE PIXEL ART',
+          title: 'THE PIXEL ART',
+          club: 'UI/UX',
+          category: 'Technical',
+          date: '07 Jan 2027 • 11:30 AM',
+          venue: 'IT Seminar Hall (G-405)',
+          teamSize: 'Team of 2',
+          description: 'Craft intuitive interfaces and interactive prototypes on the spot for a surprise problem statement.',
+          formUrl: 'https://forms.google.com/replace-design-sprint',
+          accent: 'from-teal-900 via-emerald-950 to-orange-950/60',
+          icon: 'palette',
+        },
+        {
+          id: 'MIND BUCKS',
+          title: 'MIND BUCKS',
+          club: 'Entrepreneurship Club',
+          category: 'Non-Technical',
+          date: '07 Jan 2027 • 01:30 PM',
+          venue: 'IT Seminar Hall (G-405)',
+          teamSize: 'Team of 2–3',
+          description: 'Strategize, bid smartly under pressure, and pitch your business model to outsmart rival teams.',
+          formUrl: 'https://forms.google.com/replace-blind-bid-business',
+          accent: 'from-orange-950/80 via-emerald-950 to-obsidian',
+          icon: 'briefcase',
+        },
+        {
+          id: 'TECH TAMBOLA',
+          title: 'TECH TAMBOLA',
+          club: 'TECH TAMBOLA',
+          category: 'Technical',
+          date: '07 Jan 2027 • 03:00 PM',
+          venue: 'AI Innovation Lab',
+          teamSize: 'Individual',
+          description: 'Harness generative AI with precision prompt engineering to solve creative, analytical, and visual tasks.',
+          formUrl: 'https://forms.google.com/replace-ai-prompt-arena',
+          accent: 'from-emerald-950 via-cyan-950 to-obsidian',
+          icon: 'cpu',
+        },
+        {
+          id: 'bug-bounty-hunt',
+          title: 'Bug Bounty Hunt',
+          club: 'Cyber Security Wing',
+          category: 'Technical',
+          date: '08 Jan 2027 • 09:30 AM',
+          venue: 'IT Networks Lab',
+          teamSize: 'Individual / Duo',
+          description: 'Track down hidden vulnerabilities, fix broken snippets, and debug tricky codebases faster than the rest.',
+          formUrl: 'https://forms.google.com/replace-bug-bounty-hunt',
+          accent: 'from-emerald-900 via-slate-950 to-orange-950/50',
+          icon: 'bug',
+        },
+        {
+          id: 'tech-quiz-showdown',
+          title: 'Tech Quiz Showdown',
+          club: 'IT Knowledge Circle',
+          category: 'Technical',
+          date: '08 Jan 2027 • 11:00 AM',
+          venue: 'Main Auditorium',
+          teamSize: 'Team of 2',
+          description: 'High-voltage rapid-fire trivia covering software, hardware, tech giants, breakthroughs, and IT history.',
+          formUrl: 'https://forms.google.com/replace-tech-quiz-showdown',
+          accent: 'from-teal-950 via-emerald-900 to-obsidian',
+          icon: 'zap',
+        },
+      ],
+      nontechnical: [
+        {
+          id: 'mr-ms-radian',
+          title: 'Mr & Ms Radian',
+          club: 'Cultural Club',
+          category: 'Non-Technical',
+          date: '08 Jan 2027 • 02:00 PM',
+          venue: 'Main Stage',
+          teamSize: 'Individual',
+          description: 'Showcase your confidence, wit, talent, and stage presence to claim the iconic RADIAN 2K27 crown.',
+          formUrl: 'https://forms.google.com/replace-mr-ms-radian',
+          accent: 'from-orange-900/70 via-emerald-950 to-obsidian',
+          icon: 'crown',
+        },
+        {
+          id: 'soul-speaks',
+          title: 'Soul Speaks',
+          club: 'Literary & Mic Club',
+          category: 'Non-Technical',
+          date: '08 Jan 2027 • 12:30 PM',
+          venue: 'Open Air Theatre',
+          teamSize: 'Individual',
+          description: 'An open stage for poetry, storytelling, spoken word, and heartfelt performances that move the crowd.',
+          formUrl: 'https://forms.google.com/replace-soul-speaks',
+          accent: 'from-emerald-950 via-amber-950/50 to-obsidian',
+          icon: 'mic',
+        },
+        {
+          id: 'trash-to-treasure',
+          title: 'Trash to Treasure',
+          club: 'Eco & Craft Collective',
+          category: 'Non-Technical',
+          date: '08 Jan 2027 • 10:30 AM',
+          venue: 'Campus Plaza',
+          teamSize: 'Team of 2–3',
+          description: 'Turn everyday discarded materials into imaginative, useful, and eye-catching creations.',
+          formUrl: 'https://forms.google.com/replace-trash-to-treasure',
+          accent: 'from-emerald-900 via-lime-950 to-obsidian',
+          icon: 'recycle',
+        },
+        {
+          id: 'treasure-hunt',
+          title: 'Treasure Hunt',
+          club: 'Campus Adventure Crew',
+          category: 'Non-Technical',
+          date: '08 Jan 2027 • 03:30 PM',
+          venue: 'ANITS Campus-Wide',
+          teamSize: 'Team of 3–4',
+          description: 'Decode cryptic clues, race across campus landmarks, and uncover the hidden treasure before time runs out.',
+          formUrl: 'https://forms.google.com/replace-treasure-hunt',
+          accent: 'from-amber-950/70 via-emerald-950 to-obsidian',
+          icon: 'compass',
+        },
+      ],
+    };
+
+    /* ---------------------------------------------------------
+       2. SCHEDULE DATA
+       Dedicated 29-12-2026 exclusively for FLASHMOB!
+       Main Fest: 07-01-2027 & 08-01-2027
+       --------------------------------------------------------- */
+    const SCHEDULE_DATA = [
+      {
+        date: '29-12-2026',
+        label: '29 Dec • Flashmob',
+        featured: true,
+        items: [
+          {
+            time: '04:00 PM onwards',
+            title: 'GRAND FLASHMOB',
+            venue: 'ANITS Campus Plaza',
+            category: 'Special Launch Event',
+            desc: 'Kick off the RADIAN 2K27 hype with an electrifying flashmob performance, music drops, and the official fest reveal!',
+            isFlashmob: true,
+          },
+        ],
+      },
+      {
+        date: '07-01-2027',
+        label: '07 Jan • Day 1',
+        featured: false,
+        items: [
+          { time: '09:00 AM', title: 'Inauguration Ceremony', venue: 'Main Auditorium', category: 'Opening' },
+          { time: '10:00 AM', title: 'Code Crusade', venue: 'IT Programming Lab 1', category: 'Technical' },
+          { time: '11:30 AM', title: 'Design Sprint', venue: 'IT Seminar Hall (G-405)', category: 'Technical' },
+          { time: '01:30 PM', title: 'Blind, Bid, Business', venue: 'IT Seminar Hall (G-405)', category: 'Technical' },
+          { time: '03:00 PM', title: 'AI Prompt Arena', venue: 'AI Innovation Lab', category: 'Technical' },
+        ],
+      },
+      {
+        date: '08-01-2027',
+        label: '08 Jan • Day 2',
+        featured: false,
+        items: [
+          { time: '09:30 AM', title: 'Bug Bounty Hunt', venue: 'IT Networks Lab', category: 'Technical' },
+          { time: '10:30 AM', title: 'Trash to Treasure', venue: 'Campus Plaza', category: 'Non-Technical' },
+          { time: '11:00 AM', title: 'Tech Quiz Showdown', venue: 'Main Auditorium', category: 'Technical' },
+          { time: '12:30 PM', title: 'Soul Speaks', venue: 'Open Air Theatre', category: 'Non-Technical' },
+          { time: '02:00 PM', title: 'Mr & Ms Radian', venue: 'Main Stage', category: 'Non-Technical' },
+          { time: '03:30 PM', title: 'Treasure Hunt', venue: 'ANITS Campus-Wide', category: 'Non-Technical' },
+          { time: '05:00 PM', title: 'Valedictory & Prize Distribution', venue: 'Main Auditorium', category: 'Closing' },
+        ],
+      },
+    ];
+
+    /* ---------------------------------------------------------
+       3. PEOPLE / OUR TEAM DATA (EXACTLY 22 CARDS)
+       Add imageUrl: 'path/to/photo.jpg' to any member to display
+       their real portrait inside the glowing rounded frame.
+       --------------------------------------------------------- */
+    const TEAM_DATA = [
+      {
+        group: 'HOD',
+        cols: 'grid-cols-1 max-w-xs mx-auto',
+        members: [
+          { name: 'Dr. M. Rekha Sundari', role: 'Head of Department', phone: '+91 9848375001', imageUrl: '' },
+        ],
+      },
+      {
+        group: 'FACULTY COORDINATORS',
+        cols: 'grid-cols-1 sm:grid-cols-2 max-w-2xl mx-auto',
+        members: [
+          { name: 'Mr. Reddi Prasadu', role: 'Faculty Coordinator', phone: '+91 9848565696', imageUrl: '' },
+          { name: 'Mr. Durga Praveen Kumar. A', role: 'Faculty Coordinator', phone: '+91 9642667945', imageUrl: '' },
+        ],
+      },
+      {
+        group: 'FEST COORDINATORS',
+        cols: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3',
+        members: [
+          { name: 'Mr. D. Govardhan', role: 'Fest Coordinator & Budget Lead', phone: '+91 9014407137', imageUrl: '' },
+          { name: 'Ms. K.L. Praharshini', role: 'Fest Coordinator', phone: '+91 8555964667', imageUrl: '' },
+          { name: 'Ms. B. Amrutha', role: 'Fest Coordinator', phone: '+91 9391538862', imageUrl: '' },
+        ],
+      },
+      {
+        group: 'EVENT COORDINATORS',
+        cols: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3',
+        members: [
+          { name: 'Event Coordinator 1', role: 'Technical Events Lead', phone: '+91 90000 00001', imageUrl: '' },
+          { name: 'Event Coordinator 2', role: 'Event Coordinator', phone: '+91 90000 00002', imageUrl: '' },
+          { name: 'Event Coordinator 3', role: 'Non-Technical Events Lead', phone: '+91 90000 00003', imageUrl: '' },
+        ],
+      },
+      {
+        group: 'FLASHMOB COORDINATORS',
+        cols: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3',
+        members: [
+          { name: 'Flashmob Coordinator 1', role: 'Flashmob Lead', phone: '+91 90000 00004', imageUrl: '' },
+          { name: 'Flashmob Coordinator 2', role: 'Flashmob Coordinator', phone: '+91 90000 00005', imageUrl: '' },
+          { name: 'Flashmob Coordinator 3', role: 'Flashmob Coordinator', phone: '+91 90000 00006', imageUrl: '' },
+        ],
+      },
+      {
+        group: 'DECORATION COORDINATORS',
+        cols: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3',
+        members: [
+          { name: 'Decoration Coordinator 1', role: 'Decoration Lead', phone: '+91 90000 00007', imageUrl: '' },
+          { name: 'Decoration Coordinator 2', role: 'Decoration Coordinator', phone: '+91 90000 00008', imageUrl: '' },
+          { name: 'Decoration Coordinator 3', role: 'Decoration Coordinator', phone: '+91 90000 00009', imageUrl: '' },
+        ],
+      },
+      {
+        group: 'PROMOTION COORDINATORS',
+        cols: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3',
+        members: [
+          { name: 'Promotion Coordinator 1', role: 'Promotions Lead', phone: '+91 90000 00010', imageUrl: '' },
+          { name: 'Promotion Coordinator 2', role: 'Promotion Coordinator', phone: '+91 90000 00011', imageUrl: '' },
+          { name: 'Promotion Coordinator 3', role: 'Promotion Coordinator', phone: '+91 90000 00012', imageUrl: '' },
+        ],
+      },
+      {
+        group: 'CULTURAL COORDINATORS',
+        cols: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3',
+        members: [
+          { name: 'Cultural Coordinator 1', role: 'Cultural Lead', phone: '+91 90000 00013', imageUrl: '' },
+          { name: 'Cultural Coordinator 2', role: 'Cultural Coordinator', phone: '+91 90000 00014', imageUrl: '' },
+          { name: 'Cultural Coordinator 3', role: 'Cultural Coordinator', phone: '+91 90000 00015', imageUrl: '' },
+        ],
+      },
+      {
+        group: 'SOUVENIR COORDINATOR',
+        cols: 'grid-cols-1 max-w-xs mx-auto',
+        members: [
+          { name: 'Souvenir Coordinator 1', role: 'Souvenir Coordinator', phone: '+91 90000 00016', imageUrl: '' },
+        ],
+      },
+    ];
+
+    /* ---------------------------------------------------------
+       4. FAQ DATA
+       --------------------------------------------------------- */
+    const FAQ_DATA = [
+      {
+        question: 'What is RADIAN 2K27?',
+        badge: 'General',
+        answer: 'RADIAN 2K27 is a national-level technical and cultural fest featuring tech events, workshops, competitions, and non-tech activities.',
+      },
+      {
+        question: 'Who can participate?',
+        badge: 'Eligibility',
+        answer: 'Students from any college and any branch are eligible to participate unless specified otherwise for a particular event.',
+      },
+      {
+        question: 'Is registration free?',
+        badge: 'Registration',
+        answer: 'Some events are free while others have minimal registration fees. Details are available on the respective event pages.',
+      },
+      {
+        question: 'Will certificates be provided?',
+        badge: 'Certificates',
+        answer: 'Yes, all participants will receive participation certificates and winners will receive merit certificates.',
+      },
+      {
+        question: 'Whom should I contact for queries?',
+        badge: 'Support',
+        answer: 'You can reach out to the event coordinators listed on the People page or use the Contact section for official queries.',
+      },
+    ];
+
+    /* ---------------------------------------------------------
+       UI STATE & NAVIGATION
+       --------------------------------------------------------- */
+    let currentScheduleIndex = 0;
+
+    // Splash Screen Enter
+    document.getElementById('enter-site-btn').addEventListener('click', () => {
+      const splash = document.getElementById('splash-screen');
+      splash.style.opacity = '0';
+      splash.style.pointerEvents = 'none';
+      setTimeout(() => {
+        splash.classList.add('hidden');
+      }, 700);
+    });
+
+    function navigateTo(sectionId) {
+      document.querySelectorAll('.page-section').forEach((sec) => {
+        sec.classList.remove('active');
+      });
+      const target = document.getElementById(`section-${sectionId}`);
+      if (target) {
+        target.classList.add('active');
+      }
+
+      document.querySelectorAll('.nav-item').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.nav === sectionId);
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleQuickMenu(forceState) {
+      const drawer = document.getElementById('quick-menu-drawer');
+      if (typeof forceState === 'boolean') {
+        drawer.classList.toggle('hidden', !forceState);
+      } else {
+        drawer.classList.toggle('hidden');
+      }
+    }
+
+    // Poster Modal
+    function openPosterModal() {
+      const modal = document.getElementById('poster-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+    function closePosterModal() {
+      const modal = document.getElementById('poster-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    /* ---------------------------------------------------------
+       RENDER EVENTS
+       --------------------------------------------------------- */
+    function switchEventCategory(category) {
+      const techBtn = document.getElementById('tab-technical');
+      const nonTechBtn = document.getElementById('tab-nontechnical');
+
+      if (category === 'technical') {
+        techBtn.className = 'font-display text-xs sm:text-sm font-bold tracking-widest uppercase py-3 rounded-xl transition-all duration-300 bg-gradient-to-r from-emerald-500 to-teal-400 text-obsidian shadow-lg shadow-emerald-500/25';
+        nonTechBtn.className = 'font-display text-xs sm:text-sm font-bold tracking-widest uppercase py-3 rounded-xl transition-all duration-300 text-emerald-200 hover:text-orange-300';
+      } else {
+        nonTechBtn.className = 'font-display text-xs sm:text-sm font-bold tracking-widest uppercase py-3 rounded-xl transition-all duration-300 bg-gradient-to-r from-orange-500 to-amber-400 text-obsidian shadow-lg shadow-orange-500/25';
+        techBtn.className = 'font-display text-xs sm:text-sm font-bold tracking-widest uppercase py-3 rounded-xl transition-all duration-300 text-emerald-200 hover:text-emerald-300';
+      }
+
+      const grid = document.getElementById('events-grid');
+      const list = EVENTS_DATA[category];
+
+      grid.innerHTML = list
+        .map(
+          (ev) => `
+          <div
+            onclick="openEventModal('${category}', '${ev.id}')"
+            class="group cursor-pointer glass rounded-3xl overflow-hidden border border-emerald-400/25 hover:border-orange-400/60 transition-all duration-300 hover:-translate-y-1.5 box-glow-emerald"
+          >
+            <!-- Event Poster Preview Banner -->
+            <div class="h-44 relative bg-gradient-to-br ${ev.accent} p-5 flex flex-col justify-between overflow-hidden">
+              <div class="absolute -right-6 -top-6 w-28 h-28 rounded-full bg-emerald-400/15 blur-2xl group-hover:bg-orange-400/25 transition"></div>
+              <div class="flex items-center justify-between relative z-10">
+                <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
+                  category === 'technical'
+                    ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/35'
+                    : 'bg-orange-500/20 text-orange-300 border border-orange-400/35'
+                }">
+                  ${ev.category}
+                </span>
+                <div class="w-9 h-9 rounded-xl bg-black/40 border border-emerald-400/30 flex items-center justify-center text-emerald-300 group-hover:text-orange-400 transition">
+                  <i data-lucide="${ev.icon}" class="w-4 h-4"></i>
+                </div>
+              </div>
+              <div class="relative z-10">
+                <p class="text-[11px] uppercase tracking-widest text-orange-300 font-semibold">${ev.club}</p>
+              </div>
+            </div>
+
+            <!-- Card Footer -->
+            <div class="p-5 flex flex-col justify-between">
+              <h3 class="font-display text-xl font-bold text-white group-hover:text-emerald-300 transition mb-2">
+                ${ev.title}
+              </h3>
+              <div class="flex items-center gap-2 text-xs text-emerald-100/65 mb-4">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-orange-400"></i>
+                <span>${ev.venue}</span>
+              </div>
+              <div class="flex items-center justify-between pt-3 border-t border-emerald-500/15 text-xs font-semibold">
+                <span class="text-emerald-300">${ev.teamSize}</span>
+                <span class="inline-flex items-center gap-1 text-orange-400 group-hover:translate-x-1 transition">
+                  Details &amp; Register <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                </span>
+              </div>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+
+      lucide.createIcons();
+    }
+
+    function openEventModal(category, eventId) {
+      const ev = EVENTS_DATA[category].find((item) => item.id === eventId);
+      if (!ev) return;
+
+      const banner = document.getElementById('modal-event-banner');
+      banner.className = `h-44 sm:h-52 relative flex flex-col justify-end p-6 bg-gradient-to-br ${ev.accent}`;
+      banner.innerHTML = `
+        <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(#34d399 1px, transparent 1px); background-size: 20px 20px;"></div>
+        <div class="relative z-10 flex items-center gap-3">
+          <div class="w-14 h-14 rounded-2xl bg-black/50 border border-emerald-400/40 flex items-center justify-center text-emerald-300 box-glow-emerald">
+            <i data-lucide="${ev.icon}" class="w-7 h-7"></i>
+          </div>
+          <span class="text-xs uppercase tracking-[0.2em] text-emerald-200/80 font-semibold">RADIAN 2K27 Official Event</span>
+        </div>
+      `;
+
+      const catBadge = document.getElementById('modal-event-category');
+      catBadge.textContent = ev.category;
+      catBadge.className =
+        category === 'technical'
+          ? 'px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-400/40'
+          : 'px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-orange-500/20 text-orange-300 border border-orange-400/40';
+
+      document.getElementById('modal-event-team').textContent = ev.teamSize;
+      document.getElementById('modal-event-title').textContent = ev.title;
+      document.getElementById('modal-event-club').textContent = ev.club;
+      document.getElementById('modal-event-desc').textContent = ev.description;
+      document.getElementById('modal-event-time').textContent = ev.date;
+      document.getElementById('modal-event-venue').textContent = ev.venue;
+      document.getElementById('modal-event-register').href = ev.formUrl;
+
+      const modal = document.getElementById('event-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeEventModal() {
+      const modal = document.getElementById('event-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    /* ---------------------------------------------------------
+       RENDER SCHEDULE
+       --------------------------------------------------------- */
+    function renderSchedule(activeIdx = 0) {
+      currentScheduleIndex = activeIdx;
+      const tabsContainer = document.getElementById('schedule-tabs');
+      const listContainer = document.getElementById('schedule-list');
+
+      tabsContainer.innerHTML = SCHEDULE_DATA.map((day, idx) => {
+        const isActive = idx === activeIdx;
+        const activeClass = day.featured
+          ? 'bg-gradient-to-r from-orange-500 to-amber-400 text-obsidian border-orange-400 box-glow-orange'
+          : 'bg-gradient-to-r from-emerald-500 to-teal-400 text-obsidian border-emerald-400 box-glow-emerald';
+        const inactiveClass = day.featured
+          ? 'glass text-orange-300 border-orange-400/40 hover:border-orange-400'
+          : 'glass text-emerald-200 border-emerald-400/25 hover:border-emerald-400';
+
+        return `
+          <button
+            onclick="renderSchedule(${idx})"
+            class="px-5 py-2.5 rounded-2xl border font-display text-xs sm:text-sm font-bold tracking-wider uppercase transition-all duration-300 ${
+              isActive ? activeClass : inactiveClass
+            }"
+          >
+            ${day.label}
+          </button>
+        `;
+      }).join('');
+
+      const day = SCHEDULE_DATA[activeIdx];
+      listContainer.innerHTML = day.items
+        .map((item) => {
+          if (item.isFlashmob) {
+            return `
+              <div class="rounded-3xl p-6 sm:p-8 border-2 border-orange-400/70 bg-gradient-to-br from-orange-950/60 via-[#0d120f] to-emerald-950/60 box-glow-orange relative overflow-hidden">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-orange-500/25 border border-orange-400/60 text-orange-300 text-[11px] font-bold uppercase tracking-widest mb-4">
+                  <i data-lucide="flame" class="w-3.5 h-3.5"></i>
+                  ${day.date} • ${item.category}
+                </div>
+                <h3 class="font-display text-3xl sm:text-4xl font-black text-white text-glow-orange mb-3">
+                  ${item.title}
+                </h3>
+                <p class="text-emerald-100/85 text-sm sm:text-base max-w-2xl leading-relaxed mb-6">
+                  ${item.desc}
+                </p>
+                <div class="flex flex-wrap gap-4 text-xs sm:text-sm font-semibold">
+                  <div class="flex items-center gap-2 px-4 py-2 rounded-xl bg-black/45 border border-orange-400/35 text-orange-200">
+                    <i data-lucide="clock" class="w-4 h-4 text-orange-400"></i> ${item.time}
+                  </div>
+                  <div class="flex items-center gap-2 px-4 py-2 rounded-xl bg-black/45 border border-emerald-400/35 text-emerald-200">
+                    <i data-lucide="map-pin" class="w-4 h-4 text-emerald-400"></i> ${item.venue}
+                  </div>
+                </div>
+              </div>
+            `;
+          }
+
+          return `
+            <div class="glass rounded-2xl p-5 border border-emerald-400/20 hover:border-emerald-400/50 transition flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex items-start sm:items-center gap-4">
+                <div class="px-3.5 py-2 rounded-xl bg-emerald-950/70 border border-emerald-400/30 text-emerald-300 font-display text-xs font-bold whitespace-nowrap">
+                  ${item.time}
+                </div>
+                <div>
+                  <h4 class="font-display text-lg font-bold text-white">${item.title}</h4>
+                  <p class="text-xs text-emerald-100/65 flex items-center gap-1.5 mt-1">
+                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-orange-400"></i>
+                    ${item.venue}
+                  </p>
+                </div>
+              </div>
+              <span class="self-start sm:self-center px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
+                item.category === 'Technical'
+                  ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/30'
+                  : item.category === 'Non-Technical'
+                  ? 'bg-orange-500/20 text-orange-300 border border-orange-400/30'
+                  : 'bg-teal-500/20 text-teal-200 border border-teal-400/30'
+              }">
+                ${item.category}
+              </span>
+            </div>
+          `;
+        })
+        .join('');
+
+      lucide.createIcons();
+    }
+
+    /* ---------------------------------------------------------
+       RENDER TEAM / PEOPLE (EXACTLY 22 CARDS)
+       For 3-member groups: 2 side-by-side on top, 1 centered below
+       --------------------------------------------------------- */
+    function renderTeamCard(member) {
+      return `
+        <div class="team-card glass rounded-3xl p-6 flex flex-col items-center text-center border border-emerald-400/20 hover:border-orange-400/45 transition-all duration-300 w-full">
+          <div class="photo-frame w-40 h-40 sm:w-44 sm:h-44 rounded-3xl bg-[#090d0b] mb-5 overflow-hidden flex items-center justify-center relative">
+            ${
+              member.imageUrl
+                ? `<img src="${member.imageUrl}" alt="${member.name}" class="w-full h-full object-cover" />`
+                : `<div class="flex flex-col items-center justify-center text-emerald-400/45">
+                     <i data-lucide="user" class="w-12 h-12 mb-1"></i>
+                     <span class="text-[10px] tracking-widest uppercase">Add Photo</span>
+                   </div>`
+            }
+          </div>
+          <h4 class="font-display text-base sm:text-lg font-bold text-white leading-snug">
+            ${member.name}
+          </h4>
+          <p class="text-xs sm:text-sm font-semibold text-emerald-400 mt-1">
+            ${member.role}
+          </p>
+          <a
+            href="tel:${member.phone.replace(/\s+/g, '')}"
+            class="text-xs sm:text-sm text-emerald-100/75 hover:text-orange-400 transition mt-2 tracking-wider"
+          >
+            ${member.phone}
+          </a>
+        </div>
+      `;
+    }
+
+    function renderTeam() {
+      const container = document.getElementById('team-container');
+
+      container.innerHTML = TEAM_DATA.map((group) => {
+        let cardsHtml = '';
+
+        if (group.members.length === 3) {
+          // 2 on top, 1 centered below
+          cardsHtml = `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-2xl mx-auto">
+              ${renderTeamCard(group.members[0])}
+              ${renderTeamCard(group.members[1])}
+            </div>
+            <div class="flex justify-center mt-6">
+              <div class="w-full max-w-xs sm:max-w-[calc(33.333%-0.5rem)] sm:min-w-[300px]">
+                ${renderTeamCard(group.members[2])}
+              </div>
+            </div>
+          `;
+        } else {
+          cardsHtml = `
+            <div class="grid ${group.cols} gap-6">
+              ${group.members.map(renderTeamCard).join('')}
+            </div>
+          `;
+        }
+
+        return `
+          <div>
+            <h3 class="font-display text-center text-lg sm:text-xl font-bold tracking-[0.18em] text-emerald-400 mb-6 uppercase">
+              ${group.group}
+            </h3>
+            ${cardsHtml}
+          </div>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    /* ---------------------------------------------------------
+       RENDER & FILTER FAQs
+       --------------------------------------------------------- */
+    function renderFaqs(items = FAQ_DATA) {
+      const container = document.getElementById('faq-list');
+      if (!items.length) {
+        container.innerHTML = `
+          <div class="glass rounded-2xl p-8 text-center text-emerald-100/65 text-sm">
+            No matching questions found. Try another keyword.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = items
+        .map(
+          (faq, idx) => `
+          <div
+            class="faq-item ${idx === 0 ? 'open' : ''} glass rounded-2xl p-5 border border-emerald-400/20 cursor-pointer hover:border-emerald-400/45 transition"
+            onclick="this.classList.toggle('open')"
+          >
+            <div class="flex items-start justify-between gap-4">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <h3 class="font-display text-sm sm:text-base font-bold text-white leading-snug">
+                  ${faq.question}
+                </h3>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-400 text-obsidian">
+                  ${faq.badge}
+                </span>
+              </div>
+              <i data-lucide="plus" class="faq-icon w-5 h-5 text-emerald-400 shrink-0 mt-0.5"></i>
+            </div>
+            <div class="faq-answer text-sm text-emerald-100/80 leading-relaxed">
+              ${faq.answer}
+            </div>
+          </div>
+        `
+        )
+        .join('');
+
+      lucide.createIcons();
+    }
+
+    function filterFaqs(query) {
+      const q = query.trim().toLowerCase();
+      const filtered = FAQ_DATA.filter(
+        (faq) =>
+          faq.question.toLowerCase().includes(q) ||
+          faq.answer.toLowerCase().includes(q) ||
+          faq.badge.toLowerCase().includes(q)
+      );
+      renderFaqs(filtered);
+    }
+
+    /* ---------------------------------------------------------
+       INIT APP
+       --------------------------------------------------------- */
+    window.addEventListener('DOMContentLoaded', () => {
+      switchEventCategory('technical');
+      renderSchedule(0);
+      renderTeam();
+      renderFaqs(FAQ_DATA);
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
