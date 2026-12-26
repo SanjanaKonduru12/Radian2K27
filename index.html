@@ -572,7 +572,7 @@
         </p>
       </div>
 
-      <!-- Team Groups Container (Populated by JS: Exact 22 Cards) -->
+      <!-- Team Groups Container (Populated by JS: Exact 21 Cards) -->
       <div id="team-container" class="space-y-14"></div>
     </section>
 
@@ -1097,24 +1097,26 @@
     ];
 
     /* ---------------------------------------------------------
-       3. PEOPLE / OUR TEAM DATA (EXACTLY 22 CARDS)
-       Add imageUrl: 'path/to/photo.jpg' to any member to display
-       their real portrait inside the glowing rounded frame.
+       3. PEOPLE / OUR TEAM DATA (21 CARDS)
+       Save the 3 uploaded photos in an "images/" folder as:
+       - images/hod.png
+       - images/reddi-prasadu.png
+       - images/durga-praveen.png
        --------------------------------------------------------- */
     const TEAM_DATA = [
       {
         group: 'HOD',
         cols: 'grid-cols-1 max-w-xs mx-auto',
         members: [
-          { name: 'Dr. M. Rekha Sundari', role: 'Head of Department', phone: '+91 9848375001', imageUrl: '' },
+          { name: 'Dr. M. Rekha Sundari', role: 'Head of Department', phone: '+91 9848375001', imageUrl: 'images/hod.png' },
         ],
       },
       {
         group: 'FACULTY COORDINATORS',
         cols: 'grid-cols-1 sm:grid-cols-2 max-w-2xl mx-auto',
         members: [
-          { name: 'Mr. Reddi Prasadu', role: 'Faculty Coordinator', phone: '+91 9848565696', imageUrl: '' },
-          { name: 'Mr. Durga Praveen Kumar. A', role: 'Faculty Coordinator', phone: '+91 9642667945', imageUrl: '' },
+          { name: 'Mr. Reddi Prasadu', role: 'Faculty Coordinator', phone: '+91 9848565696', imageUrl: 'images/reddi-prasadu.png' },
+          { name: 'Mr. Durga Praveen Kumar. A', role: 'Faculty Coordinator', phone: '+91 9642667945', imageUrl: 'images/durga-praveen.png' },
         ],
       },
       {
@@ -1164,7 +1166,7 @@
       },
       {
         group: 'CULTURAL COORDINATORS',
-        cols: 'grid-cols-1 sm:grid-cols-2',
+        cols: 'grid-cols-1 sm:grid-cols-2 max-w-2xl mx-auto',
         members: [
           { name: 'P. Sathvik', role: 'Cultural Coordinator', phone: '+91 9247817998', imageUrl: '' },
           { name: 'S. Thashwini', role: 'Cultural Coordinator', phone: '+91 9000066670', imageUrl: '' },
@@ -1463,7 +1465,7 @@
     }
 
     /* ---------------------------------------------------------
-       RENDER TEAM / PEOPLE (EXACTLY 22 CARDS)
+       RENDER TEAM / PEOPLE (21 CARDS)
        For 3-member groups: 2 side-by-side on top, 1 centered below
        --------------------------------------------------------- */
     function renderTeamCard(member) {
@@ -1472,7 +1474,7 @@
           <div class="photo-frame w-40 h-40 sm:w-44 sm:h-44 rounded-3xl bg-[#090d0b] mb-5 overflow-hidden flex items-center justify-center relative">
             ${
               member.imageUrl
-                ? `<img src="${member.imageUrl}" alt="${member.name}" class="w-full h-full object-cover" />`
+                ? `<img src="${member.imageUrl}" alt="${member.name}" class="w-full h-full object-cover object-top" />`
                 : `<div class="flex flex-col items-center justify-center text-emerald-400/45">
                      <i data-lucide="user" class="w-12 h-12 mb-1"></i>
                      <span class="text-[10px] tracking-widest uppercase">Add Photo</span>
