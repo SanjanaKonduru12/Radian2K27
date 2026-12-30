@@ -754,7 +754,7 @@
 
         <p id="modal-event-desc" class="text-sm text-emerald-100/80 leading-relaxed mb-5"></p>
 
-        <div class="grid grid-cols-2 gap-3 mb-6 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6 text-xs">
           <div class="bg-black/40 border border-emerald-500/20 rounded-xl p-3">
             <p class="text-emerald-400/80 uppercase tracking-wider font-semibold">Date &amp; Time</p>
             <p id="modal-event-time" class="text-white font-semibold mt-1"></p>
@@ -762,6 +762,10 @@
           <div class="bg-black/40 border border-emerald-500/20 rounded-xl p-3">
             <p class="text-emerald-400/80 uppercase tracking-wider font-semibold">Venue</p>
             <p id="modal-event-venue" class="text-white font-semibold mt-1"></p>
+          </div>
+          <div class="bg-black/40 border border-emerald-500/20 rounded-xl p-3">
+            <p class="text-emerald-400/80 uppercase tracking-wider font-semibold">Fee</p>
+            <p id="modal-event-fee" class="text-white font-semibold mt-1"></p>
           </div>
         </div>
 
@@ -790,24 +794,28 @@
           title: 'ANITS TWIN TECH HACKATHON',
           club: 'Competitive Coding Club',
           category: 'Technical',
-          date: '04 Jan 2027 • 10:00 AM',
+          date: '04 Jan 2027 • 10:00 AM (3 Hrs)',
           venue: 'Online',
-          teamSize: 'Individual',
-          description: 'Dont miss this opportunity to challenge yourself, improve your coding skills and compete at the state level!',
-          formUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSemmFyegJsSxTZrUSS9HtTQcWEms5ThfvzVD6A46AVoQErNCA/viewform',
+          fee: 'Free',
+          teamSize: 'Individual (II & IV B.Tech)',
+          description: "State-level 3-hour online hackathon with real-time DSA challenges, algorithmic thinking, and real-world problem solving. Don't miss this opportunity to compete at the state level!",
+          formUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSemmFyegJsSxTZrUSS9HtTQcWEms5ThfvzVD6A46AVoQErNCA/viewform?usp=dialog',
+          poster: 'images/events/twin-tech.jpg',
           accent: 'from-emerald-900 via-teal-900 to-obsidian',
           icon: 'code-2',
         },
         {
-          id: 'THE PIXEL ART',
-          title: 'THE PIXEL ART',
-          club: 'UI/UX',
+          id: 'PIXEL WAR',
+          title: 'PIXEL WAR',
+          club: 'UI/UX Club',
           category: 'Technical',
-          date: 'To be announced',
-          venue: 'To be announced',
-          teamSize: 'Team of 2',
-          description: 'Craft intuitive interfaces and interactive prototypes on the spot for a surprise problem statement.',
-          formUrl: 'https://docs.google.com/forms/d/1Sg63WunWyLPs3hD8xqW1Go_MvQSu0OQ_3a8DWfuaft8',
+          date: '07 Jan 2027 • 10:00 AM – 12:00 PM',
+          venue: 'G303, IT Block, Lab 1',
+          fee: '₹40',
+          teamSize: 'Individual',
+          description: 'An exciting 90-minute offline digital design battle: receive a surprise product and season and transform the theme into an eye-catching promotional poster.',
+          formUrl: 'https://forms.gle/h1WKS3VJo3QqPSsc7',
+          poster: 'images/events/pixel-war.jpg',
           accent: 'from-teal-900 via-emerald-950 to-orange-950/60',
           icon: 'palette',
         },
@@ -816,52 +824,60 @@
           title: 'INNOVISION',
           club: 'Project Expo',
           category: 'Technical',
-          date: '06 Jan 2027 . 9:00 AM - 12:00 PM',
-          venue: 'G-Block IOT Lab (G-407)',
-          teamSize: 'Team of 1-4',
-          description: 'Dont just think of an idea — build it, demonstrate it and showcase your talent!',
+          date: '06 Jan 2027 • 9:00 AM – 12:00 PM',
+          venue: 'G Block, IoT Lab - 407',
+          fee: '1–2: ₹50 | 3–4: ₹100',
+          teamSize: 'Team of 1–4',
+          description: "Both Hardware and Software Projects are welcome! Don't just think of an idea — build it, demonstrate it, and showcase your talent!",
           formUrl: 'https://forms.gle/7kTJSQUvPeGUWdBCA',
+          poster: 'images/events/innovision.png',
           accent: 'from-orange-950/80 via-emerald-950 to-obsidian',
-          icon: 'briefcase',
+          icon: 'cpu',
         },
         {
           id: 'TECH TAMBOLA',
           title: 'TECH TAMBOLA',
           club: 'TECH TAMBOLA',
           category: 'Technical',
-          date: 'To be announced',
-          venue: 'To be announced',
-          teamSize: 'Individual',
-          description: 'Harness generative AI with precision prompt engineering to solve creative, analytical, and visual tasks.',
-          formUrl: 'https://forms.google.com/replace-ai-prompt-arena',
+          date: '07 Jan 2027 • 10:00 AM – 12:00 PM',
+          venue: 'G Block, G-304',
+          fee: '₹20',
+          teamSize: 'Individual (1st & 2nd Year)',
+          description: 'Two exciting rounds: Round 1 Tech Quiz (logo identification, debugging, UI challenges) and Round 2 Tech Tambola where technical answers are marked on your ticket.',
+          formUrl: 'https://forms.gle/eq7xY7nF3ojCvYnt6',
+          poster: 'images/events/tech-tambola.jpg',
           accent: 'from-emerald-950 via-cyan-950 to-obsidian',
-          icon: 'cpu',
+          icon: 'grid-3x3',
         },
         {
           id: 'INK-NOVATE',
           title: 'INK-NOVATE',
           club: 'Paper Presentation',
           category: 'Technical',
-          date: 'To be announced',
-          venue: 'To be announced',
-          teamSize: 'Team of 3-4',
-          description: 'An opportunity for students to showcase their research, technical knowledge, creativity, and innovative ideas through paper presentations.',
+          date: '06 Jan 2027 • 9:30 AM – 12:00 PM',
+          venue: 'G Block, Room 304',
+          fee: '₹100 per team',
+          teamSize: 'Team of 3–4',
+          description: 'Showcase your research, technical knowledge, creativity, and innovative ideas (4-page paper, 6–8 PPT slides, 8–10 min presentation + Q&A).',
           formUrl: 'https://forms.gle/2g97tvkjJjdT4Ga39',
+          poster: 'images/events/ink-novate.png',
           accent: 'from-emerald-900 via-slate-950 to-orange-950/50',
-          icon: 'bug',
+          icon: 'file-text',
         },
         {
-          id: 'CANVAS CLASH',
-          title: 'CANVAS CLASH',
+          id: 'POSTER VERSE',
+          title: 'POSTER VERSE',
           club: 'Poster Presentation',
           category: 'Technical',
-          date: 'To be announced',
-          venue: 'To be announced',
-          teamSize: 'Team of 2',
-          description: 'High-voltage rapid-fire trivia covering software, hardware, tech giants, breakthroughs, and IT history.',
-          formUrl: 'https://forms.google.com/replace-tech-quiz-showdown',
+          date: '06 Jan 2027 • 9:30 AM – 12:00 PM',
+          venue: 'Sales Force, G-502',
+          fee: '₹100',
+          teamSize: 'Max 4 Members',
+          description: 'An On-the-Spot Poster Presentation Competition — Think it. Design it. Present it. Showcase your artistic talents, innovative ideas, and creative thinking through visually appealing posters.',
+          formUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSdY_RjMpMapxI610Q6kihD5IJOa8ZNG6xTinqSdNC3QO8EkXQ/viewform?usp=dialog',
+          poster: 'images/events/poster-verse.png',
           accent: 'from-teal-950 via-emerald-900 to-obsidian',
-          icon: 'zap',
+          icon: 'image',
         },
       ],
       nontechnical: [
@@ -870,52 +886,60 @@
           title: 'MIND BUCKS',
           club: 'Entrepreneurship Club',
           category: 'Non-Technical',
-          date: 'To be announced',
-          venue: 'To be announced',
-          teamSize: 'Individual',
-          description: 'Showcase your confidence, wit, talent, and stage presence to claim the iconic RADIAN 2K27 crown.',
-          formUrl: 'https://forms.google.com/replace-mr-ms-radian',
+          date: '07 Jan 2027 • 1:30 PM onwards',
+          venue: 'Seminar Hall, G-405',
+          fee: '₹50 per person',
+          teamSize: 'Solo / Duo / Trio / Squad',
+          description: 'An auction-style quiz event where participants bid virtual currency to win the opportunity to answer questions and earn hidden rewards.',
+          formUrl: 'https://shorturl.at/rW0Zf',
+          poster: 'images/events/mind-bucks.jpg',
           accent: 'from-orange-900/70 via-emerald-950 to-obsidian',
-          icon: 'crown',
+          icon: 'coins',
         },
         {
           id: 'TRASHIQUE',
           title: 'TRASHIQUE',
           club: 'Susthira Club',
           category: 'Non-Technical',
-          date: 'To be announced',
-          venue: 'To be announced',
+          date: '05 Jan 2027 • 1:00 PM – 3:00 PM',
+          venue: 'IT Block G-310',
+          fee: 'Free',
           teamSize: 'Individual',
-          description: 'An open stage for poetry, storytelling, spoken word, and heartfelt performances that move the crowd.',
-          formUrl: 'https://forms.google.com/replace-soul-speaks',
-          accent: 'from-emerald-950 via-amber-950/50 to-obsidian',
-          icon: 'mic',
+          description: 'Turning Trash Into Tokens Of Love — transform everyday degradable and non-degradable waste materials into creative, meaningful greeting cards. Bring your own materials.',
+          formUrl: 'https://docs.google.com/forms/d/1fTi7tmX3PtE2fCSHJvaA1FVtLjDEFkyMEfrmzpQsAAA/viewform',
+          poster: 'images/events/trashique.jpg',
+          accent: 'from-emerald-900 via-lime-950 to-obsidian',
+          icon: 'recycle',
         },
         {
           id: 'VOXORA',
           title: 'VOXORA',
           club: 'Voice Club',
           category: 'Non-Technical',
-          date: 'To be announced',
-          venue: 'Campus Plaza',
+          date: '07 Jan 2027 • 10:00 AM – 11:00 AM',
+          venue: 'G-503',
+          fee: '₹30',
           teamSize: 'Individual',
-          description: '3 ROUNDS. 3 CHALLENGES. 1 STAGE!',
+          description: 'The Art of Eloquence — 3 Rounds, 3 Challenges, 1 Stage: Podcast Persona, The News Flash (rapid-fire GK & current affairs), and The Press Room (question, debate & defend).',
           formUrl: 'https://forms.gle/5AwGVXNPNfmNW7us7',
-          accent: 'from-emerald-900 via-lime-950 to-obsidian',
-          icon: 'recycle',
+          poster: 'images/events/voxora.jpg',
+          accent: 'from-emerald-950 via-amber-950/50 to-obsidian',
+          icon: 'mic',
         },
         {
           id: 'E-SPORTS ARENA',
           title: 'E-SPORTS ARENA',
           club: 'E-Sports Arena',
           category: 'Non-Technical',
-          date: 'To be Announced',
+          date: '02 & 03 Jan 2027 • 7:00 PM',
           venue: 'Online',
-          teamSize: 'Team of 3–4',
-          description: 'Decode cryptic clues, race across campus landmarks, and uncover the hidden treasure before time runs out.',
-          formUrl: 'https://forms.google.com/replace-treasure-hunt',
+          fee: 'FF BR: ₹50 | FF CS: ₹100 | Valorant: ₹100',
+          teamSize: 'Solo / Squad (by game)',
+          description: 'An online gaming competition featuring Free Fire (Battle Royale & Clash Squad) and Valorant where players put their skill, strategy, and teamwork to the test.',
+          formUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSf1rYKIud7RbG7qUqYQocIANBCxoAql4iyPH4SeYnRNFjqjuw/viewform',
+          poster: 'images/events/esports-arena.png',
           accent: 'from-amber-950/70 via-emerald-950 to-obsidian',
-          icon: 'compass',
+          icon: 'gamepad-2',
         },
       ],
     };
@@ -1140,6 +1164,7 @@
             class="group cursor-pointer glass rounded-3xl overflow-hidden border border-emerald-400/25 hover:border-orange-400/60 transition-all duration-300 hover:-translate-y-1.5 box-glow-emerald"
           >
             <div class="h-44 relative bg-gradient-to-br ${ev.accent} p-5 flex flex-col justify-between overflow-hidden">
+              ${ev.poster ? `<img src="${ev.poster}" alt="${ev.title} Poster" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" /><div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/60"></div>` : ''}
               <div class="absolute -right-6 -top-6 w-28 h-28 rounded-full bg-emerald-400/15 blur-2xl group-hover:bg-orange-400/25 transition"></div>
               <div class="flex items-center justify-between relative z-10">
                 <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
@@ -1186,9 +1211,9 @@
       if (!ev) return;
 
       const banner = document.getElementById('modal-event-banner');
-      banner.className = `h-44 sm:h-52 relative flex flex-col justify-end p-6 bg-gradient-to-br ${ev.accent}`;
+      banner.className = `h-44 sm:h-52 relative flex flex-col justify-end p-6 overflow-hidden bg-gradient-to-br ${ev.accent}`;
       banner.innerHTML = `
-        <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(#34d399 1px, transparent 1px); background-size: 20px 20px;"></div>
+        ${ev.poster ? `<img src="${ev.poster}" alt="${ev.title} Poster" class="absolute inset-0 w-full h-full object-cover" /><div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/30"></div>` : `<div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(#34d399 1px, transparent 1px); background-size: 20px 20px;"></div>`}
         <div class="relative z-10 flex items-center gap-3">
           <div class="w-14 h-14 rounded-2xl bg-black/50 border border-emerald-400/40 flex items-center justify-center text-emerald-300 box-glow-emerald">
             <i data-lucide="${ev.icon}" class="w-7 h-7"></i>
@@ -1210,6 +1235,7 @@
       document.getElementById('modal-event-desc').textContent = ev.description;
       document.getElementById('modal-event-time').textContent = ev.date;
       document.getElementById('modal-event-venue').textContent = ev.venue;
+      document.getElementById('modal-event-fee').textContent = ev.fee || 'To be announced';
       document.getElementById('modal-event-register').href = ev.formUrl;
 
       const modal = document.getElementById('event-modal');
